@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Analisis Produk</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Filter Produk (Descriptive Data Mining)</h1>
+
+    <form method="POST" class="filter-form">
+      <label>Brand</label>
+      <select name="brand">
+        <option value="all" {% if selected_brand == "all" %}selected{% endif %}>Semua Brand</option>
+        {% for b in brands %}
+        <option value="{{ b }}" {% if selected_brand == b %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Harga Minimum</label>
+      <input
+        type="number"
+        name="min_price"
+        placeholder="contoh: 899"
+        value="{{ '' if min_price is none else min_price }}"
+      />
+
+      <label>Harga Maksimum</label>
+      <input
+        type="number"
+        name="max_price"
+        placeholder="contoh: 36500"
+        value="{{ '' if max_price is none else max_price }}"
+      />
+
+      
+
+      <label>Diskon (%)</label>
+      <input
+        type="number"
+        step="0.1"
+        name="discount_percent"
+        placeholder="contoh: 10"
+        value="{{ discount_percent }}"
+      />
+
+      <button type="submit">Cari Produk</button>
+    </form>
+
+    <div class="result">
+      <h2>Hasil Produk</h2>
+
+      {% for p in hasil %}
+      <div class="card">
+        <h3>{{ p['Product Name'] }}</h3>
+        <p>Brand: {{ p['Brand'] }}</p>
+        <p>Harga: $ {{ "{:,}".format(p['Sale Price']) }}</p>
+        {% if 'Discount Price' in p %}
+        <p>Diskon: {{ discount_percent }}%</p>
+        <p>Harga Setelah Diskon: $ {{ "{:,.2f}".format(p['Discount Price']) }}</p>
+        {% endif %}
+        <p>Rating: {{ p['Rating'] }}</p>
+        <p>Review: {{ p['Reviews'] }}</p>
+      </div>
+      {% else %}
+      <p>Tidak ada produk sesuai kriteria.</p>
+      {% endfor %}
+    </div>
+  </body>
+</html>
